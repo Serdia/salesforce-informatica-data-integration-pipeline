@@ -39,7 +39,8 @@ Configuration included:
 - Authentication method (API key / OAuth — based on Omni's requirements)
 - Connection tested and validated before use in mappings
 
-📷 *[Insert screenshot: REST v2 connection configuration]*
+<img width="1260" height="1197" alt="image" src="https://github.com/user-attachments/assets/3d153f97-69f3-453d-91a2-739dc1b5c467" />
+
 
 ---
 
@@ -58,7 +59,8 @@ Four methods were configured:
 
 The Swagger file defines the request/response schema for each method, which Informatica uses to auto-map input/output fields in the Web Service transformation.
 
-📷 *[Insert screenshot: Swagger file / API methods configured in Informatica]*
+<img width="921" height="1134" alt="image" src="https://github.com/user-attachments/assets/4b0e24f4-a5af-4352-9e18-aeb7d71d20b0" />
+
 
 ---
 
@@ -68,63 +70,54 @@ A **Business Service** was created in Informatica using the imported Swagger def
 
 The Business Service acts as a reusable component that wraps the REST API methods, making them available as **Web Service** activity steps inside mappings. This avoids hardcoding API calls in each mapping individually.
 
-📷 *[Insert screenshot: Business Service configuration]*
+<img width="605" height="802" alt="image" src="https://github.com/user-attachments/assets/e19f845c-06c2-4891-878e-36aaa8e3e939" />
+
 
 ---
 
 ## 5. Mappings
 
-Four mappings were built in total.
+Three mappings were built in total.
 
----
 
-### Mapping 1 — Read Agencies from Salesforce
 
-- **Source:** Salesforce (Agency object)
-- **Purpose:** Extract Agency records to be inserted into Omni
-- Filters/transformations applied as needed before passing to the insert mapping
-
-📷 *[Insert screenshot: Mapping 1]*
-
----
-
-### Mapping 2 — Insert Agency into Omni, Capture ID, Write Back to Salesforce
+### Mapping 1 — Read Agencies from Salesforce, Insert Agency into Omni, Capture ID, Write to csv file
 
 - **Source:** Agency records from Salesforce
 - **Web Service Activity:** Calls `AgencyPOST` via the Business Service
 - **Key step:** Omni responds with a generated Agency ID — this ID is captured
-- **Target 1:** Written to a **CSV flat file** for use as a lookup in Phase 2
-- **Target 2:** Written **back to Salesforce** — the Omni Agency ID is stored on the original Salesforce Agency record for traceability and cross-system reference
+- **Target:** Written to a **CSV flat file** for use as a lookup in Phase 2
 
-📷 *[Insert screenshot: Mapping 2 — Web Service activity + CSV write + SF writeback]*
 
----
+<img width="1804" height="496" alt="image" src="https://github.com/user-attachments/assets/59135a50-f690-4082-abd1-6edfd9071112" />
 
-### Mapping 3 — Read Agency Locations from Salesforce
 
-- **Source:** Salesforce (Agency Location object)
-- **Purpose:** Extract Agency Location records
-- Passes data downstream for the location insert mapping
 
-📷 *[Insert screenshot: Mapping 3]*
-
----
-
-### Mapping 4 — Insert Agency Locations into Omni & Write Back to Salesforce
+### Mapping 2 — Read Agency Locations from Salesforce, Insert Agency Locations into Omni & Write Back to Salesforce
 
 - **Source:** Agency Location records + CSV file (containing Omni Agency IDs)
 - **Lookup Transformation:** Joins Agency Location records with the CSV file on a shared key to retrieve the correct Omni Agency ID
 - **Web Service Activity:** Calls `AgencyLocationPOST` with location data + parent Omni Agency ID
 - **Key step:** Omni responds with a generated Agency Location ID
-- **Target:** The new Omni Location ID is written **back to Salesforce**, stored on the original Agency Location record for cross-system traceability
+- **Target:** The new Omni Location ID is written into csv file
 
-📷 *[Insert screenshot: Mapping 4 — Lookup + Web Service activity + SF writeback]*
+<img width="1853" height="441" alt="image" src="https://github.com/user-attachments/assets/3e5d7119-4c9f-4f6f-b465-eaea77b68d00" />
+
+### Mapping 3 — Read Agency and Agency Locations from csv files, Transform, Combine (Union), Insert into Salesforce
+
+- **Source:** Agency Location records + CSV file (containing Omni Agency IDs)
+- **Expression Transformation:** Transform agency and location data to be able to use Union.
+- **Union:** Combine Agency and Locations data together for faster bulk insert into Salesforce
+- **Target1:** csv file to store and analyze inserted data
+- **Target2:** Salesforce Account object
+
+<img width="1324" height="535" alt="image" src="https://github.com/user-attachments/assets/1e21da03-5ba1-4cbe-ab1c-b0904498a9d3" />
 
 ---
 
 ## 6. Mapping Tasks
 
-Two **Mapping Tasks** (Data Tasks) were created to execute the key mappings:
+Three **Mapping Tasks** (Data Tasks) were created to execute the key mappings:
 
 ### `dt_InsertAgency`
 - Runs the Agency insert mapping
@@ -134,13 +127,17 @@ Two **Mapping Tasks** (Data Tasks) were created to execute the key mappings:
 - Runs the Agency Location insert mapping
 - Uses the lookup against the CSV file to resolve parent Agency IDs
 
-📷 *[Insert screenshot: Mapping Task configurations]*
+<img width="2046" height="723" alt="image" src="https://github.com/user-attachments/assets/71bdb4b2-b31c-46b8-ac0c-5565a90039a1" />
+
 
 ---
 
 ## 7. Task Flow
 
 The **Task Flow `tf_InsertAgencyAndLocations`** orchestrates both mapping tasks with conditional logic.
+
+<img width="1334" height="536" alt="image" src="https://github.com/user-attachments/assets/bb4ea17e-775d-451c-b0f9-8301c01dde62" />
+
 
 ### Flow Design
 
