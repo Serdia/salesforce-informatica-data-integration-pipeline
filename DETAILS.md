@@ -137,8 +137,6 @@ Three **Mapping Tasks** (Data Tasks) were created to execute the key mappings:
 
 The **Task Flow `tf_InsertAgencyAndLocations`** orchestrates both mapping tasks with conditional logic.
 
-<img width="1334" height="536" alt="image" src="https://github.com/user-attachments/assets/bb4ea17e-775d-451c-b0f9-8301c01dde62" />
-
 
 ### Flow Design
 
@@ -164,7 +162,7 @@ dt_InsertAgency
 | `dt_InsertSF` | Final step (e.g., update/log back to Salesforce) |
 | `End` | Flow completes |
 
-📷 *[Insert screenshot: Task Flow diagram — tf_InsertAgencyAndLocations]*
+<img width="1334" height="536" alt="image" src="https://github.com/user-attachments/assets/bb4ea17e-775d-451c-b0f9-8301c01dde62" />
 
 The conditional branching ensures that Agency Locations are **never inserted without a valid parent Agency ID**, protecting data integrity in Omni.
 
