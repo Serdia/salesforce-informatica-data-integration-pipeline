@@ -88,14 +88,15 @@ Four mappings were built in total.
 
 ---
 
-### Mapping 2 — Insert Agency into Omni & Capture ID
+### Mapping 2 — Insert Agency into Omni, Capture ID, Write Back to Salesforce
 
-- **Source:** Agency records (from Salesforce via Mapping 1 or passed directly)
+- **Source:** Agency records from Salesforce
 - **Web Service Activity:** Calls `AgencyPOST` via the Business Service
 - **Key step:** Omni responds with a generated Agency ID — this ID is captured
-- **Target:** Written to a **CSV flat file** for use in the next stage
+- **Target 1:** Written to a **CSV flat file** for use as a lookup in Phase 2
+- **Target 2:** Written **back to Salesforce** — the Omni Agency ID is stored on the original Salesforce Agency record for traceability and cross-system reference
 
-📷 *[Insert screenshot: Mapping 2 — Web Service activity + CSV write]*
+📷 *[Insert screenshot: Mapping 2 — Web Service activity + CSV write + SF writeback]*
 
 ---
 
@@ -109,14 +110,15 @@ Four mappings were built in total.
 
 ---
 
-### Mapping 4 — Insert Agency Locations into Omni
+### Mapping 4 — Insert Agency Locations into Omni & Write Back to Salesforce
 
 - **Source:** Agency Location records + CSV file (containing Omni Agency IDs)
-- **Lookup Transformation:** Joins Agency Location records with the CSV file on a shared key (e.g., Salesforce Agency ID) to retrieve the corresponding Omni Agency ID
-- **Web Service Activity:** Calls `AgencyLocationPOST` with both the location data and the parent Omni Agency ID
-- Omni accepts the insert only when a valid parent Agency ID is provided
+- **Lookup Transformation:** Joins Agency Location records with the CSV file on a shared key to retrieve the correct Omni Agency ID
+- **Web Service Activity:** Calls `AgencyLocationPOST` with location data + parent Omni Agency ID
+- **Key step:** Omni responds with a generated Agency Location ID
+- **Target:** The new Omni Location ID is written **back to Salesforce**, stored on the original Agency Location record for cross-system traceability
 
-📷 *[Insert screenshot: Mapping 4 — Lookup + Web Service activity]*
+📷 *[Insert screenshot: Mapping 4 — Lookup + Web Service activity + SF writeback]*
 
 ---
 
