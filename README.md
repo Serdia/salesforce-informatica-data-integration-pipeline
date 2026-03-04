@@ -7,13 +7,13 @@
 
 ---
 
-##  Project Goal
+## 🎯 Project Goal
 
 Move Agency and Agency Location records from **Salesforce** into **Omni** while respecting Omni's referential integrity requirements — Omni requires a valid parent Agency ID to exist before an Agency Location can be inserted. This project automates that sequenced insert process end-to-end.
 
 ---
 
-##  Tools & Technologies
+## 🛠️ Tools & Technologies
 
 | Tool | Purpose |
 |------|---------|
@@ -26,7 +26,7 @@ Move Agency and Agency Location records from **Salesforce** into **Omni** while 
 
 ---
 
-##  What Was Built
+## ⚙️ What Was Built
 
 ### 1. REST v2 Connection
 Configured a REST v2 connection in Informatica to authenticate and communicate with the Omni API.
@@ -59,17 +59,25 @@ Orchestrates the two mapping tasks in sequence with conditional branching:
 ## 🔄 Pipeline Flow
 
 ```
+── PHASE 1: Agency ──────────────────────────────────────────────────
+
 Salesforce (Agency data)
         ↓
   dt_InsertAgency  ──→  Omni AgencyPOST  ──→  Omni generates Agency ID
-                                                        ↓
-                                               Stored in CSV file
-                                                        ↓
+                                                  ↓              ↓
+                                          CSV flat file    Write back to Salesforce
+                                          (for lookup)     (store Omni Agency ID)
+
+── PHASE 2: Agency Location ─────────────────────────────────────────
+
 Salesforce (Agency Location data)
         ↓
   dt_InsertLocations  ──→  Lookup: match Agency ID from CSV
                                     ↓
-                           Omni AgencyLocationPOST
+                           Omni AgencyLocationPOST  ──→  Omni generates Location ID
+                                                                    ↓
+                                                       Write back to Salesforce
+                                                       (store Omni Location ID)
 ```
 
 ---
