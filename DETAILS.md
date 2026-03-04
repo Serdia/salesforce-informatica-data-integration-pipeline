@@ -39,7 +39,8 @@ Configuration included:
 - Authentication method (API key / OAuth — based on Omni's requirements)
 - Connection tested and validated before use in mappings
 
-<img width="1260" height="1197" alt="image" src="https://github.com/user-attachments/assets/3d153f97-69f3-453d-91a2-739dc1b5c467" />
+<img width="1385" height="1241" alt="image" src="https://github.com/user-attachments/assets/2ccbf946-e63e-42db-afd8-aeb06f5d9a94" />
+
 
 
 ---
